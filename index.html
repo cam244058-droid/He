@@ -1,0 +1,758 @@
+HTML
+
+<!DOCTYPE html>  <html lang="vi">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="theme-color" content="#0a0e17">  
+<title>Nguyễn Trường Cẩm Tú | My Portfolio</title>  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">  <style>  
+* {  
+  margin: 0;  
+  padding: 0;  
+  box-sizing: border-box;  
+  scroll-behavior: smooth;  
+}  
+  
+:root {  
+  --bg: #0a0e17;  
+  --panel: #111c2c;  
+  --blue: #38bdf8;  
+  --text: #f1f5f9;  
+  --muted: #a5b4c5;  
+}  
+  
+body {  
+  font-family: 'Be Vietnam Pro', sans-serif;  
+  background: var(--bg);  
+  color: var(--text);  
+  overflow-x: hidden;  
+  line-height: 1.8;  
+}  
+  
+a {  
+  text-decoration: none;  
+  color: inherit;  
+}  
+  
+.gradient {  
+  background: linear-gradient(90deg,#fff,#38bdf8,#818cf8);  
+  -webkit-background-clip: text;  
+  color: transparent;  
+}  
+  
+header {  
+  position: sticky;  
+  top: 0;  
+  z-index: 100;  
+  display: flex;  
+  justify-content: space-between;  
+  align-items: center;  
+  padding: 18px 8%;  
+  background: rgba(10,14,23,.94);  
+  backdrop-filter: blur(15px);  
+  border-bottom: 1px solid #ffffff15;  
+}  
+  
+.logo {  
+  font-size: 22px;  
+  font-weight: 800;  
+  letter-spacing: 2px;  
+}  
+  
+.logo span {  
+  color: var(--blue);  
+}  
+  
+nav {  
+  display: flex;  
+  gap: 25px;  
+}  
+  
+nav a {  
+  font-size: 12px;  
+  color: #cbd5e1;  
+  transition: .3s;  
+}  
+  
+nav a:hover {  
+  color: var(--blue);  
+}  
+  
+.menu {  
+  display: none;  
+  border: none;  
+  background: none;  
+  color: white;  
+  font-size: 26px;  
+}  
+  
+.hero {  
+  min-height: 620px;  
+  padding: 100px 8%;  
+  display: grid;  
+  grid-template-columns: 1fr;  
+  align-items: center;  
+  background:  
+    radial-gradient(circle at 80% 50%,#12345355,transparent 40%);  
+}  
+  
+.hero > .reveal {  
+  max-width: 850px;  
+}  
+  
+.tag {  
+  color: var(--blue);  
+  font-size: 11px;  
+  letter-spacing: 3px;  
+  font-weight: 700;  
+  margin-bottom: 18px;  
+}  
+  
+.hero h1 {  
+  font-size: clamp(43px,6vw,75px);  
+  line-height: 1.2;  
+  margin: 15px 0;  
+  letter-spacing: -2px;  
+}  
+  
+.hero h3 {  
+  font-size: 17px;  
+  color: #cbd5e1;  
+  margin-bottom: 20px;  
+}  
+  
+.hero p {  
+  color: var(--muted);  
+  font-size: 14px;  
+}  
+  
+.tags {  
+  display: flex;  
+  flex-wrap: wrap;  
+  gap: 9px;  
+  margin: 20px 0;  
+}  
+  
+.tags span {  
+  padding: 6px 12px;  
+  border: 1px solid #38bdf844;  
+  border-radius: 5px;  
+  font-size: 10px;  
+  color: #bae6fd;  
+}  
+  
+.btn {  
+  display: inline-block;  
+  padding: 12px 20px;  
+  margin: 10px 8px 0 0;  
+  background: var(--blue);  
+  color: #07111c;  
+  border-radius: 6px;  
+  font-size: 12px;  
+  font-weight: bold;  
+  transition: .3s;  
+}  
+  
+.btn:hover {  
+  transform: translateY(-4px);  
+  box-shadow: 0 0 25px #38bdf866;  
+}  
+  
+.btn-outline {  
+  background: transparent;  
+  border: 1px solid var(--blue);  
+  color: white;  
+}  
+  
+section {  
+  padding: 85px 8%;  
+}  
+  
+.section-title {  
+  font-size: clamp(30px,4vw,45px);  
+  margin-bottom: 35px;  
+}  
+  
+.section-sub {  
+  color: var(--muted);  
+  font-size: 13px;  
+  max-width: 700px;  
+  margin-top: -20px;  
+  margin-bottom: 30px;  
+}  
+  
+.about-box {  
+  padding: 35px;  
+  border-radius: 12px;  
+  border: 1px solid #ffffff18;  
+  background: linear-gradient(135deg,#14243a,#101827);  
+}  
+  
+.about-box h3 {  
+  font-size: 23px;  
+  margin-bottom: 20px;  
+  color: #e0f2fe;  
+}  
+  
+.about-box p {  
+  font-size: 13px;  
+  color: var(--muted);  
+  margin: 12px 0;  
+}  
+  
+.grid {  
+  display: grid;  
+  grid-template-columns: repeat(3,1fr);  
+  gap: 20px;  
+}  
+  
+.card {  
+  padding: 27px;  
+  border: 1px solid #ffffff18;  
+  background: var(--panel);  
+  border-radius: 12px;  
+  transition: .35s;  
+}  
+  
+.card:hover {  
+  transform: translateY(-8px);  
+  border-color: var(--blue);  
+  box-shadow: 0 15px 40px #0006;  
+}  
+  
+.card-icon {  
+  font-size: 35px;  
+  margin-bottom: 15px;  
+}  
+  
+.card h3 {  
+  font-size: 17px;  
+  margin-bottom: 12px;  
+}  
+  
+.card p {  
+  color: var(--muted);  
+  font-size: 12px;  
+}  
+  
+.skill-tags {  
+  display: flex;  
+  flex-wrap: wrap;  
+  gap: 7px;  
+  margin-top: 18px;  
+}  
+  
+.skill-tags span {  
+  color: #7dd3fc;  
+  background: #38bdf818;  
+  border: 1px solid #38bdf833;  
+  border-radius: 4px;  
+  padding: 4px 8px;  
+  font-size: 10px;  
+}  
+  
+.project-card {  
+  overflow: hidden;  
+  border: 1px solid #ffffff18;  
+  background: var(--panel);  
+  border-radius: 12px;  
+  transition: .3s;  
+}  
+  
+.project-card:hover {  
+  transform: translateY(-7px);  
+  border-color: var(--blue);  
+}  
+  
+.project-card img {  
+  width: 100%;  
+  height: 205px;  
+  object-fit: cover;  
+  display: block;  
+}  
+  
+.project-content {  
+  padding: 23px;  
+}  
+  
+.project-content h3 {  
+  font-size: 17px;  
+  margin: 10px 0;  
+}  
+  
+.project-content p:not(.tag) {  
+  font-size: 12px;  
+  color: var(--muted);  
+}  
+  
+.project-note {  
+  color: #8292a6;  
+  font-size: 10px;  
+  margin-top: 20px;  
+}  
+  
+.anthem {  
+  text-align: center;  
+  background:  
+    radial-gradient(circle at center,#123454,#0a0e17 75%);  
+  border-top: 1px solid #ffffff15;  
+  border-bottom: 1px solid #ffffff15;  
+}  
+  
+.flag {  
+  width: 100px;  
+  height: 70px;  
+  margin: 25px auto;  
+  display: grid;  
+  place-items: center;  
+  background: #da202c;  
+  color: #ffdf4d;  
+  font-size: 38px;  
+  box-shadow: 0 0 35px #ef444455;  
+}  
+  
+.anthem p:not(.tag) {  
+  color: var(--muted);  
+  max-width: 700px;  
+  margin: 15px auto;  
+  font-size: 13px;  
+}  
+  
+.player {  
+  max-width: 450px;  
+  margin: 30px auto;  
+  padding: 18px;  
+  background: #ffffff0b;  
+  border: 1px solid #ffffff20;  
+  border-radius: 10px;  
+  display: flex;  
+  align-items: center;  
+  justify-content: space-between;  
+  gap: 15px;  
+  text-align: left;  
+}  
+  
+.player strong {  
+  font-size: 13px;  
+}  
+  
+.player small {  
+  display: block;  
+  color: var(--muted);  
+  font-size: 10px;  
+}  
+  
+.play {  
+  background: var(--blue);  
+  color: #07111c;  
+  padding: 10px 16px;  
+  border-radius: 50%;  
+}  
+  
+.contact {  
+  text-align: center;  
+  background: radial-gradient(circle at 50% 80%,#12345455,transparent 55%);  
+}  
+  
+.contact p {  
+  color: var(--muted);  
+  font-size: 13px;  
+  max-width: 650px;  
+  margin: 20px auto;  
+}  
+  
+.contact .email {  
+  color: var(--blue);  
+}  
+  
+footer {  
+  padding: 25px 8%;  
+  display: flex;  
+  justify-content: space-between;  
+  align-items: center;  
+  flex-wrap: wrap;  
+  gap: 15px;  
+  border-top: 1px solid #ffffff18;  
+}  
+  
+footer p, footer a:last-child {  
+  font-size: 10px;  
+  color: var(--muted);  
+}  
+  
+.reveal {  
+  opacity: 0;  
+  transform: translateY(25px);  
+  transition: .8s ease;  
+}  
+  
+.reveal.visible {  
+  opacity: 1;  
+  transform: translateY(0);  
+}  
+  
+@media(max-width:850px) {  
+  .hero {  
+    grid-template-columns: 1fr;  
+    text-align: center;  
+    min-height: auto;  
+    padding: 75px 8% 90px;  
+  }  
+  
+  .hero > .reveal {  
+    max-width: 100%;  
+  }  
+  
+  .hero .tags {  
+    justify-content: center;  
+  }  
+  
+  .grid {  
+    grid-template-columns: repeat(2,1fr);  
+  }  
+  
+  .menu {  
+    display: block;  
+  }  
+  
+  nav {  
+    display: none;  
+    position: absolute;  
+    top: 70px;  
+    left: 0;  
+    width: 100%;  
+    padding: 20px;  
+    background: #101827;  
+    flex-direction: column;  
+  }  
+  
+  nav.open {  
+    display: flex;  
+  }  
+}  
+  
+@media(max-width:550px) {  
+  .grid {  
+    grid-template-columns: 1fr;  
+  }  
+  
+  section {  
+    padding: 65px 6%;  
+  }  
+  
+  .hero {  
+    padding: 65px 6% 85px;  
+  }  
+  
+  .about-box {  
+    padding: 23px;  
+  }  
+  
+  footer {  
+    flex-direction: column;  
+    text-align: center;  
+  }  
+}  
+  
+@media(prefers-reduced-motion:reduce) {  
+  *,*::before,*::after {  
+    scroll-behavior: auto !important;  
+    transition-duration: .01ms !important;  
+  }  
+}  
+</style>  </head>  <body>  <header>  
+  <a href="#home" class="logo">CAM TU<span>.</span></a>  
+  <button class="menu" id="menuBtn" aria-label="Mở menu">☰</button>  
+  <nav id="nav">  
+    <a href="#home">Trang chủ</a>  
+    <a href="#about">Giới thiệu</a>  
+    <a href="#goals">Mục tiêu</a>  
+    <a href="#skills">Kỹ năng</a>  
+    <a href="#projects">Dự án</a>  
+    <a href="#anthem">Âm thanh</a>  
+    <a href="#contact">Liên hệ</a>  
+  </nav>  
+</header>  <main>  <!-- 01. HERO -->  <section class="hero" id="home">  
+  <div class="reveal">  
+    <p class="tag">WELCOME TO MY PERSONAL PORTFOLIO</p>  
+    <p>Xin chào, mình là</p>  
+    <h1>Nguyễn Trường<br><span class="gradient">Cẩm Tú.</span></h1>  
+    <h3>Định hướng Công nghệ Thông tin</h3>  <p>  
+  Mình đam mê lập trình, thiết kế giao diện website và khám phá  
+  cách công nghệ giải quyết các bài toán thực tế. Với tinh thần  
+  ham học hỏi và sự nghiêm túc trong tư duy, mình luôn nỗ lực  
+  rèn luyện kiến thức mỗi ngày cho hành trình ngành Công nghệ thông tin.  
+</p>  
+
+<div class="tags">  
+  <span>Tuyển sinh Đại học</span>  
+  <span>Xin học bổng</span>  
+  <span>Thực tập & Việc làm</span>  
+</div>  
+
+<a href="#projects" class="btn">Khám phá dự án ↓</a>  
+<a href="mailto:cam244058@gmail.com" class="btn btn-outline">Liên hệ ↗</a>  
+<p style="margin-top:25px">✉ cam244058@gmail.com</p>
+
+  </div>  
+</section>  <!-- 02. ABOUT -->  <section id="about" class="reveal">  
+  <p class="tag">01 / ABOUT ME</p>  
+  <h2 class="section-title">Giới thiệu <span class="gradient">bản thân.</span></h2>    <div class="about-box">  
+    <h3>“Công nghệ không chỉ là những dòng mã, mà còn là cách biến ý tưởng thành giá trị thực tế.”</h3>  <p>  
+  Mình là Nguyễn Trường Cẩm Tú, một học sinh có niềm đam mê  
+  với công nghệ, đặc biệt là lập trình, thiết kế giao diện  
+  website và khám phá những ứng dụng thực tiễn của công nghệ  
+  thông tin trong cuộc sống.  
+</p>  
+
+<p>  
+  Mình luôn yêu thích việc tìm tòi, sáng tạo và thử nghiệm  
+  những ý tưởng mới thông qua các dòng mã lập trình.  
+  Với tinh thần ham học hỏi, sự kiên trì và nghiêm túc,  
+  mình luôn cố gắng trau dồi kiến thức và hoàn thiện bản thân.  
+</p>  
+
+<p><b>Họ và tên:</b> Nguyễn Trường Cẩm Tú</p>  
+<p><b>Định hướng:</b> Công nghệ thông tin – Kỹ thuật phần mềm</p>  
+<p><b>Email:</b> cam244058@gmail.com</p>
+
+  </div>  
+</section>  <!-- 03. GOALS -->  <section id="goals" class="reveal">  
+  <p class="tag">02 / MY GOALS</p>  
+  <h2 class="section-title">Mục tiêu <span class="gradient">phát triển.</span></h2>  
+  <p class="section-sub">Những cột mốc mình hướng đến trên hành trình học tập và phát triển.</p>    <div class="grid">  
+    <article class="card">  
+      <div class="card-icon">🎓</div>  
+      <h3>Tuyển sinh Đại học</h3>  
+      <p>  
+        Trúng tuyển chuyên ngành Công nghệ thông tin hoặc Kỹ thuật  
+        phần mềm, xây dựng tư duy thuật toán và nền tảng khoa học  
+        máy tính bài bản.  
+      </p>  
+    </article>  <article class="card">  
+  <div class="card-icon">🏆</div>  
+  <h3>Chinh phục học bổng</h3>  
+  <p>  
+    Duy trì kết quả học tập xuất sắc, tích cực tham gia các  
+    cuộc thi Tin học, STEM và sáng tạo sản phẩm số để phát  
+    triển năng lực và chinh phục học bổng.  
+  </p>  
+</article>  
+
+<article class="card">  
+  <div class="card-icon">💻</div>  
+  <h3>Thực tập & Việc làm</h3>  
+  <p>  
+    Tìm kiếm cơ hội thực tập Front-end hoặc cộng tác viên  
+    phát triển web, trải nghiệm Git và quy trình làm việc  
+    nhóm thực tế.  
+  </p>  
+</article>
+
+  </div>  
+</section>  <!-- 04. SKILLS -->  <section id="skills" class="reveal">  
+  <p class="tag">03 / TECHNICAL SKILLS</p>  
+  <h2 class="section-title">Kỹ năng <span class="gradient">Công nghệ thông tin.</span></h2>    <div class="grid">  
+    <article class="card">  
+      <div class="card-icon">🌐</div>  
+      <h3>Front-end Development</h3>  
+      <p>  
+        Xây dựng giao diện website chuẩn cấu trúc, bố cục khoa học  
+        và tương thích trên điện thoại, máy tính bảng và máy tính.  
+      </p>  
+      <div class="skill-tags">  
+        <span>HTML5</span><span>CSS3</span><span>Responsive</span>  
+      </div>  
+    </article>  <article class="card">  
+  <div class="card-icon">🐍</div>  
+  <h3>Tư duy lập trình & Thuật toán</h3>  
+  <p>  
+    Rèn luyện tư duy logic, phân tích bài toán và sáng tạo  
+    đồ họa bằng Python, Turtle, Math và C++.  
+  </p>  
+  <div class="skill-tags">  
+    <span>Python</span><span>C++</span><span>Turtle</span><span>Math</span>  
+  </div>  
+</article>  
+
+<article class="card">  
+  <div class="card-icon">⚙️</div>  
+  <h3>Công cụ & Quản lý mã nguồn</h3>  
+  <p>  
+    Sử dụng công cụ lập trình, quản lý phiên bản và xuất bản  
+    website tĩnh trực tuyến.  
+  </p>  
+  <div class="skill-tags">  
+    <span>Git</span><span>GitHub Pages</span><span>VS Code</span>  
+  </div>  
+</article>
+
+  </div>  
+</section>  <!-- 05. PROJECTS -->  <section id="projects" class="reveal">  
+  <p class="tag">04 / MY PROJECTS</p>  
+  <h2 class="section-title">Dự án <span class="gradient">thực hành.</span></h2>  
+  <p class="section-sub">Những ý tưởng và sản phẩm giúp mình vận dụng kiến thức công nghệ.</p>    <div class="grid">  
+    <article class="project-card">  
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900" alt="Máy tính lập trình">  
+      <div class="project-content">  
+        <p class="tag">PROJECT 01</p>  
+        <h3>Website Portfolio cá nhân</h3>  
+        <p>  
+          Tự thiết kế và lập trình website hồ sơ trực tuyến tích hợp  
+          văn bản, hình ảnh, video lập trình Python và âm thanh.  
+          Triển khai trên GitHub Pages.  
+        </p>  
+        <div class="skill-tags">  
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>  
+        </div>  
+      </div>  
+    </article>  <article class="project-card">  
+  <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900" alt="Dải ngân hà">  
+  <div class="project-content">  
+    <p class="tag">PROJECT 02</p>  
+    <h3>Đồ họa Dải Ngân Hà bằng Python</h3>  
+    <p>  
+      Sử dụng Turtle, Colorsys và Math để mô phỏng hiệu ứng  
+      dải ngân hà phát sáng từ những tọa độ toán học.  
+    </p>  
+    <div class="skill-tags">  
+      <span>Python</span><span>Turtle</span><span>Math</span>  
+    </div>  
+  </div>  
+</article>  
+
+<article class="project-card">  
+  <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=900" alt="Lịch học và ghi chú">  
+  <div class="project-content">  
+    <p class="tag">PROJECT 03</p>  
+    <h3>Quản lý lịch học & ghi chú</h3>  
+    <p>  
+      Ý tưởng ứng dụng web mini giúp liệt kê bài tập,  
+      đếm ngược ngày thi và lưu ghi chú học tập trực tiếp  
+      trên trình duyệt.  
+    </p>  
+    <div class="skill-tags">  
+      <span>HTML</span><span>CSS</span><span>JavaScript</span>  
+    </div>  
+  </div>  
+</article>
+
+  </div>    <p class="project-note">  
+    * Có thể bổ sung đường dẫn demo và mã nguồn khi các dự án được hoàn thiện.  
+  </p>  
+</section>  <!-- 06. ANTHEM -->  <section id="anthem" class="anthem reveal">  
+  <p class="tag">05 / MULTIMEDIA – VIETNAM</p>  
+  <h2 class="section-title">Âm vang Việt Nam – <span class="gradient">Khát vọng tương lai.</span></h2>    <div class="flag">★</div>    <h3>Tiến Quân Ca</h3>  
+  <p>Nhạc sĩ sáng tác: Văn Cao</p>    <p>  
+    Mình luôn trân trọng những giá trị lịch sử, văn hóa và tinh thần  
+    dân tộc. Tiến Quân Ca không chỉ thể hiện niềm tự hào dân tộc mà  
+    còn nhắc nhở mỗi người trẻ về trách nhiệm học tập, rèn luyện  
+    và đóng góp cho đất nước.  
+  </p>    <div class="player">  
+    <div>  
+      <strong>🎵 Tiến Quân Ca</strong>  
+      <small>Nhạc sĩ: Văn Cao</small>  
+    </div>  
+    <a class="play"  
+       href="https://www.youtube.com/watch?v=gy7_kS8PJHo"  
+       target="_blank"  
+       rel="noopener noreferrer"  
+       aria-label="Nghe Tiến Quân Ca trên YouTube">▶</a>  
+  </div>    <p style="font-size:10px">  
+    Nhấn nút phát để mở bản thu trên YouTube.  
+    Có thể thay bằng tệp MP3 có quyền sử dụng.  
+  </p>  
+</section>  <!-- 07. CONTACT -->  <section id="contact" class="contact reveal">  
+  <p class="tag">06 / GET IN TOUCH</p>    <h2 class="section-title">  
+    Cùng học hỏi,<br>  
+    <span class="gradient">cùng tạo tương lai.</span>  
+  </h2>    <p>  
+    Công nghệ không chỉ là những dòng mã, mà còn là công cụ để  
+    tạo nên những giá trị tốt đẹp cho cuộc sống. Mình mong muốn  
+    được học hỏi, phát triển và đóng góp bằng chính kiến thức của mình.  
+  </p>    <a class="btn" href="mailto:cam244058@gmail.com">  
+    ✉ Gửi email cho mình  
+  </a>    <p class="email">cam244058@gmail.com</p>  
+</section>  </main>  <footer>  
+  <a href="#home" class="logo">CAM TU<span>.</span></a>  
+  <p>© <span id="year"></span> Nguyễn Trường Cẩm Tú</p>  
+  <a href="#home">BACK TO TOP ↑</a>  
+</footer>  <script>  
+// MENU ĐIỆN THOẠI  
+const menuBtn = document.getElementById("menuBtn");  
+const nav = document.getElementById("nav");  
+  
+menuBtn.addEventListener("click", () => {  
+  nav.classList.toggle("open");  
+});  
+  
+// ĐÓNG MENU SAU KHI CHỌN  
+document.querySelectorAll("#nav a").forEach(link => {  
+  link.addEventListener("click", () => {  
+    nav.classList.remove("open");  
+  });  
+});  
+  
+// TỰ ĐỘNG CẬP NHẬT NĂM  
+document.getElementById("year").textContent =  
+  new Date().getFullYear();  
+  
+// HIỆU ỨNG XUẤT HIỆN KHI CUỘN  
+const observer = new IntersectionObserver((entries) => {  
+  entries.forEach(entry => {  
+    if (entry.isIntersecting) {  
+      entry.target.classList.add("visible");  
+      observer.unobserve(entry.target);  
+    }  
+  });  
+}, {  
+  threshold: 0.12  
+});  
+  
+document.querySelectorAll(".reveal").forEach(element => {  
+  observer.observe(element);  
+});  
+Viết
+<!-- 06. ANTHEM -->
+<section id="anthem" class="anthem reveal">
+  <p class="tag">05 / MULTIMEDIA – VIETNAM</p>
+
+  <h2 class="section-title">
+    Âm vang Việt Nam –
+    <span class="gradient">Khát vọng tương lai.</span>
+  </h2>
+
+  <div class="flag">★</div>
+
+  <h3>Tiến Quân Ca</h3>
+  <p>Nhạc sĩ sáng tác: Văn Cao</p>
+
+  <p>
+    Mình luôn trân trọng những giá trị lịch sử, văn hóa và tinh thần
+    dân tộc. Tiến Quân Ca không chỉ thể hiện niềm tự hào dân tộc mà
+    còn nhắc nhở mỗi người trẻ về trách nhiệm học tập, rèn luyện
+    và đóng góp cho đất nước.
+  </p>
+
+  <div class="player">
+    <div class="player-info">
+      <strong>🎵 Tiến Quân Ca</strong>
+      <small>Nhạc sĩ: Văn Cao</small>
+
+      <audio id="myMusic" controls preload="metadata">
+        <source src="audio/tien-quan-ca.mp3" type="audio/mpeg">
+        Trình duyệt của bạn không hỗ trợ phát âm thanh.
+      </audio>
+
+      <div class="music-status" id="musicStatus">
+        Sẵn sàng phát nhạc
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:10px">
+    Nhấn nút Play để thưởng thức âm thanh ngay trên website.
+  </p>
+</section>
+</script>  </body>  
+</html>  
